@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn parse_cli(ArrayView[String]) -> Cli
+
 pub fn parse_event(StringView, line~ : Int32) -> Result[Event, Diagnostic]
 
 pub fn validate(StringView) -> Report
@@ -29,6 +31,13 @@ type Checker
 pub fn Checker::Checker() -> Self
 pub fn Checker::feed(Self, BytesView) -> Bool
 pub fn Checker::finish(Self) -> Report
+pub fn Checker::read_failed(Self) -> Report
+
+pub(all) enum Cli {
+  ShowText(String)
+  CheckFile(path~ : String, json~ : Bool)
+  UsageError(Report, json~ : Bool)
+}
 
 pub struct Diagnostic {
   rule : Rule
@@ -97,6 +106,8 @@ pub(all) enum Rule {
   AttemptClosed
   PendingAttempt
   LineTooLong
+  InputFile
+  Usage
   ManualCommit
   StaleCommit
   DuplicateCommit

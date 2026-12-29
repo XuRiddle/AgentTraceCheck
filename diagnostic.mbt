@@ -22,6 +22,8 @@ pub(all) enum Rule {
   AttemptClosed
   PendingAttempt
   LineTooLong
+  InputFile
+  Usage
   ManualCommit
   StaleCommit
   DuplicateCommit
@@ -52,6 +54,8 @@ pub fn Rule::code(self : Rule) -> String {
     AttemptClosed => "I019"
     PendingAttempt => "I020"
     LineTooLong => "I021"
+    InputFile => "I022"
+    Usage => "I023"
     ManualCommit => "R001"
     StaleCommit => "R002"
     DuplicateCommit => "R003"
