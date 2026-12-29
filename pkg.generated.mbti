@@ -43,6 +43,11 @@ pub struct Location {
   attempt_id : String?
 }
 
+pub(all) enum Mode {
+  Automatic
+  Manual
+}
+
 pub(all) enum Rule {
   InvalidJson
   DuplicateKey
@@ -51,8 +56,25 @@ pub(all) enum Rule {
   InvalidField
   UnexpectedField
   UnknownType
+  Sequence
+  DuplicateEvent
+  InvalidTransition
+  WrongEpoch
+  DuplicateTask
+  UnknownTask
+  ManualCommit
+  StaleCommit
 }
 pub fn Rule::code(Self) -> String
+
+pub struct State {
+  mode : Mode
+  epoch : Int32
+  // private fields
+}
+pub fn State::accepted_events(Self) -> Int32
+pub fn State::initial() -> Self
+pub fn State::step(Self, Event) -> Result[Self, Diagnostic]
 
 // Type aliases
 

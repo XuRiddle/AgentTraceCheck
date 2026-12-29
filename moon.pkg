@@ -1,7 +1,12 @@
 import {
+  "moonbitlang/core/immut/hashmap",
   "moonbitlang/core/json",
 }
 
 import {
   "moonbitlang/core/test",
 } for "test"
+
+import {
+  "moonbitlang/core/test",
+} for "wbtest"

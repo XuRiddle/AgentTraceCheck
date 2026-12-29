@@ -8,6 +8,14 @@ pub(all) enum Rule {
   InvalidField
   UnexpectedField
   UnknownType
+  Sequence
+  DuplicateEvent
+  InvalidTransition
+  WrongEpoch
+  DuplicateTask
+  UnknownTask
+  ManualCommit
+  StaleCommit
 }
 
 ///|
@@ -20,6 +28,14 @@ pub fn Rule::code(self : Rule) -> String {
     InvalidField => "I005"
     UnexpectedField => "I006"
     UnknownType => "I007"
+    Sequence => "I010"
+    DuplicateEvent => "I011"
+    InvalidTransition => "I012"
+    WrongEpoch => "I013"
+    DuplicateTask => "I014"
+    UnknownTask => "I015"
+    ManualCommit => "R001"
+    StaleCommit => "R002"
   }
 }
 
