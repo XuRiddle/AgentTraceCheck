@@ -123,3 +123,14 @@ test "chunk boundaries never split a multibyte UTF-8 character into two errors" 
   // Valid UTF-8, outside the v1 ID alphabet.
   expect_issue(checker.finish(), "I005", Some(1))
 }
+
+///|
+test "a partial malformed line fails when the delimiter arrives, before later rows" {
+  let checker = @agenttracecheck.Checker()
+  assert_true(checker.feed(@utf8.encode(start_row + "\n{\"version\":1,")))
+  assert_false(checker.feed(@utf8.encode("\n" + violation_trace)))
+  let report = checker.finish()
+  expect_issue(report, "I001", Some(2))
+  assert_true(report.human().has_prefix("INVALID I001 at line 2"))
+  @test.assert_eq(report.accepted_events, 1)
+}

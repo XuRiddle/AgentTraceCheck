@@ -5,10 +5,17 @@ import {
   "moonbitlang/core/async/stdio",
 }
 
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "moonbitlang/core/test",
+} for "wbtest"
+
 pkgtype(kind: "executable")
 
 options(
   "allow-experimental-packages": [
+    "moonbitlang/core/async",
     "moonbitlang/core/async/fs",
     "moonbitlang/core/async/stdio",
   ],

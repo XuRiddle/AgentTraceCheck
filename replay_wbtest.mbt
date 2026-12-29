@@ -50,3 +50,34 @@ test "all legal placements of one task and attempt across up to six handoffs" {
   }
   @test.assert_eq(checked, 50)
 }
+
+///|
+test "v1 sequence and grant counters fail closed at the Int32 limit" {
+  // Inject only the counters to exercise the arithmetic at the boundary.
+  // This is not a replay of billions of rows.
+  let boundary = {
+    ..State::initial(),
+    last_seq: 2147483646,
+    epoch: 2147483647,
+  }
+  let change = rejects(boundary, 1, HumanTakeover, "I013")
+  @test.assert_eq(change.at.line, Some(2147483647))
+  let last = advance(boundary, 2147483647, TaskStarted("last"))
+  @test.assert_eq(last.accepted_events(), 2147483647)
+  let wrapped : Event = {
+    seq: 1,
+    epoch: 1,
+    event_id: "wrap",
+    action: HumanTakeover,
+  }
+  guard last.step(wrapped) is Err(problem) else { fail("sequence wrapped") }
+  @test.assert_eq(problem.rule.code(), "I010")
+  let checker = Checker()
+  checker.state = last
+  assert_false(checker.feed(b"{}"))
+  guard checker.finish().diagnostic is Some(err) else {
+    fail("missing diagnostic")
+  }
+  @test.assert_eq(err.rule.code(), "I010")
+  @test.assert_eq(err.at.line, None)
+}
