@@ -1,6 +1,8 @@
 # AgentTraceCheck | Agent 事件轨迹校验工具
 
-**Status: Project proposal (implementation and validation pending).**
+**Status: Early repository planning notes (implementation and validation pending).**
+
+This README was prepared with AI assistance as an initial project outline. It is not the official contest application document. The entrant will prepare the required application independently in accordance with the organizer’s rules.
 
 ## 问题与目标
 
