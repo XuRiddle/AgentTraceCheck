@@ -1,0 +1,8 @@
+{"version":1,"seq":1,"event_id":"e1","type":"task_started","task_id":"A","epoch":1}
+{"version":1,"seq":2,"event_id":"e2","type":"effect_attempted","task_id":"A","attempt_id":"a1","epoch":1}
+{"version":1,"seq":3,"event_id":"e3","type":"human_takeover","epoch":2}
+{"version":1,"seq":4,"event_id":"e4","type":"automation_resumed","epoch":3}
+{"version":1,"seq":5,"event_id":"e5","type":"task_started","task_id":"B","epoch":3}
+{"version":1,"seq":6,"event_id":"e6","type":"effect_attempted","task_id":"B","attempt_id":"b1","epoch":3}
+{"version":1,"seq":7,"event_id":"e7","type":"effect_denied","task_id":"A","attempt_id":"a1","epoch":1}
+{"version":1,"seq":8,"event_id":"e8","type":"effect_committed","task_id":"B","attempt_id":"b1","epoch":3}
