@@ -8,6 +8,7 @@ pub(all) enum Mode {
 priv struct Task {
   epoch : Int32
   started_at : Int32
+  committed_at : Int32?
 }
 
 ///|
@@ -16,8 +17,11 @@ priv struct Task {
 pub struct State {
   mode : Mode
   epoch : Int32
+  committed : Int32
+  denied : Int32
   priv events : @hashmap.HashMap[String, Int32]
   priv tasks : @hashmap.HashMap[String, Task]
+  priv attempts : @hashmap.HashMap[String, Attempt]
 }
 
 ///|
@@ -25,8 +29,11 @@ pub fn State::initial() -> State {
   {
     mode: Automatic,
     epoch: 1,
+    committed: 0,
+    denied: 0,
     events: @hashmap.empty(),
     tasks: @hashmap.empty(),
+    attempts: @hashmap.empty(),
   }
 }
 
@@ -113,12 +120,12 @@ pub fn State::step(self : State, event : Event) -> Result[State, Diagnostic] {
           at.issue(WrongEpoch, "new task requires current epoch \{self.epoch}"),
         )
       }
-      let task = { epoch: self.epoch, started_at: line, }
+      let task = { epoch: self.epoch, started_at: line, committed_at: None, }
       { ..self, tasks: self.tasks.insert(task_id, task), }
     }
-    EffectAttempted(task_id~, ..)
-    | EffectDenied(task_id~, ..)
-    | EffectCommitted(task_id~, ..) => {
+    EffectAttempted(task_id~, attempt_id~)
+    | EffectDenied(task_id~, attempt_id~)
+    | EffectCommitted(task_id~, attempt_id~) => {
       guard self.tasks.get(task_id) is Some(task) else {
         return Err(at.issue(UnknownTask, "no task_started for this task_id"))
       }
@@ -143,6 +150,15 @@ pub fn State::step(self : State, event : Event) -> Result[State, Diagnostic] {
             ),
           )
         }
+        if task.committed_at is Some(first) {
+          return Err(
+            at.issue(
+              DuplicateCommit,
+              "task already committed an effect",
+              related_line=first,
+            ),
+          )
+        }
       }
       if event.epoch != task.epoch {
         return Err(
@@ -153,7 +169,10 @@ pub fn State::step(self : State, event : Event) -> Result[State, Diagnostic] {
           ),
         )
       }
-      self
+      match self.record_effect(event, task, task_id, attempt_id) {
+        Ok(updated) => updated
+        Err(issue) => return Err(issue)
+      }
     }
   }
   Ok({ ..next, events: self.events.insert(event.event_id, line), })

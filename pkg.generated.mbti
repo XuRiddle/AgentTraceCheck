@@ -56,23 +56,34 @@ pub(all) enum Rule {
   InvalidField
   UnexpectedField
   UnknownType
+  EmptyTrace
   Sequence
   DuplicateEvent
   InvalidTransition
   WrongEpoch
   DuplicateTask
   UnknownTask
+  DuplicateAttempt
+  UnknownAttempt
+  WrongOwner
+  AttemptClosed
+  PendingAttempt
   ManualCommit
   StaleCommit
+  DuplicateCommit
+  CommitAfterDenial
 }
 pub fn Rule::code(Self) -> String
 
 pub struct State {
   mode : Mode
   epoch : Int32
+  committed : Int32
+  denied : Int32
   // private fields
 }
 pub fn State::accepted_events(Self) -> Int32
+pub fn State::check_end(Self) -> Diagnostic?
 pub fn State::initial() -> Self
 pub fn State::step(Self, Event) -> Result[Self, Diagnostic]
 
