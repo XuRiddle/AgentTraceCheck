@@ -1,0 +1,23 @@
+// Generated file, DON'T EDIT IT
+package "xuriddle/agenttracecheck"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub(all) enum Action {
+  TaskStarted(String)
+  HumanTakeover
+  AutomationResumed
+  EffectAttempted(task_id~ : String, attempt_id~ : String)
+  EffectDenied(task_id~ : String, attempt_id~ : String)
+  EffectCommitted(task_id~ : String, attempt_id~ : String)
+}
+pub fn Action::attempt_id(Self) -> String?
+pub fn Action::task_id(Self) -> String?
+pub fn Action::type_name(Self) -> String
+
+// Type aliases
+
+// Traits

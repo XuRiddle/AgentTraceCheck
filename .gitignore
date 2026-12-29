@@ -1,0 +1,8 @@
+/_build/
+/.mooncakes/
+/.local/
+*.log
+.env
+.env.*
+*.jsonl
+!/examples/*.jsonl
