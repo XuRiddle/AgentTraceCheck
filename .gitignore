@@ -1,6 +1,7 @@
 /_build/
 /.mooncakes/
 /.local/
+/dist/
 *.log
 .env
 .env.*
