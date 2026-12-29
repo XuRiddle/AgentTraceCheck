@@ -19,6 +19,7 @@ pub struct State {
   epoch : Int32
   committed : Int32
   denied : Int32
+  priv last_seq : Int32
   priv events : @hashmap.HashMap[String, Int32]
   priv tasks : @hashmap.HashMap[String, Task]
   priv attempts : @hashmap.HashMap[String, Attempt]
@@ -31,6 +32,7 @@ pub fn State::initial() -> State {
     epoch: 1,
     committed: 0,
     denied: 0,
+    last_seq: 0,
     events: @hashmap.empty(),
     tasks: @hashmap.empty(),
     attempts: @hashmap.empty(),
@@ -39,7 +41,9 @@ pub fn State::initial() -> State {
 
 ///|
 pub fn State::accepted_events(self : State) -> Int32 {
-  self.events.length()
+  // Persistent HashMap.length traverses the map. Contiguous sequence numbers
+  // already give the exact count of accepted rows in constant time.
+  self.last_seq
 }
 
 ///|
@@ -175,5 +179,9 @@ pub fn State::step(self : State, event : Event) -> Result[State, Diagnostic] {
       }
     }
   }
-  Ok({ ..next, events: self.events.insert(event.event_id, line), })
+  Ok({
+    ..next,
+    last_seq: line,
+    events: self.events.insert(event.event_id, line),
+  })
 }

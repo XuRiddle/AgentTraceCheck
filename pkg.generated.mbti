@@ -1,8 +1,14 @@
 // Generated file, DON'T EDIT IT
 package "xuriddle/agenttracecheck"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 pub fn parse_event(StringView, line~ : Int32) -> Result[Event, Diagnostic]
+
+pub fn validate(StringView) -> Report
 
 // Errors
 
@@ -19,12 +25,18 @@ pub fn Action::attempt_id(Self) -> String?
 pub fn Action::task_id(Self) -> String?
 pub fn Action::type_name(Self) -> String
 
+type Checker
+pub fn Checker::Checker() -> Self
+pub fn Checker::feed(Self, BytesView) -> Bool
+pub fn Checker::finish(Self) -> Report
+
 pub struct Diagnostic {
   rule : Rule
   reason : String
   at : Location
   related_line : Int32?
 }
+pub impl @json.ToJson for Diagnostic
 
 pub struct Event {
   seq : Int32
@@ -48,6 +60,21 @@ pub(all) enum Mode {
   Manual
 }
 
+pub struct Report {
+  status : Status
+  accepted_events : Int32
+  mode : Mode
+  epoch : Int32
+  tasks : Int32
+  attempts : Int32
+  committed : Int32
+  denied : Int32
+  diagnostic : Diagnostic?
+}
+pub fn Report::human(Self) -> String
+pub fn Report::to_json(Self) -> @json.Json
+pub impl @json.ToJson for Report
+
 pub(all) enum Rule {
   InvalidJson
   DuplicateKey
@@ -56,6 +83,7 @@ pub(all) enum Rule {
   InvalidField
   UnexpectedField
   UnknownType
+  InvalidEncoding
   EmptyTrace
   Sequence
   DuplicateEvent
@@ -68,6 +96,7 @@ pub(all) enum Rule {
   WrongOwner
   AttemptClosed
   PendingAttempt
+  LineTooLong
   ManualCommit
   StaleCommit
   DuplicateCommit
@@ -86,6 +115,14 @@ pub fn State::accepted_events(Self) -> Int32
 pub fn State::check_end(Self) -> Diagnostic?
 pub fn State::initial() -> Self
 pub fn State::step(Self, Event) -> Result[Self, Diagnostic]
+
+pub(all) enum Status {
+  Pass
+  Violation
+  Invalid
+}
+pub fn Status::exit_code(Self) -> Int32
+pub fn Status::name(Self) -> String
 
 // Type aliases
 

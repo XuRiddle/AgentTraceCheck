@@ -8,6 +8,7 @@ pub(all) enum Rule {
   InvalidField
   UnexpectedField
   UnknownType
+  InvalidEncoding
   EmptyTrace
   Sequence
   DuplicateEvent
@@ -20,6 +21,7 @@ pub(all) enum Rule {
   WrongOwner
   AttemptClosed
   PendingAttempt
+  LineTooLong
   ManualCommit
   StaleCommit
   DuplicateCommit
@@ -36,6 +38,7 @@ pub fn Rule::code(self : Rule) -> String {
     InvalidField => "I005"
     UnexpectedField => "I006"
     UnknownType => "I007"
+    InvalidEncoding => "I008"
     EmptyTrace => "I009"
     Sequence => "I010"
     DuplicateEvent => "I011"
@@ -48,6 +51,7 @@ pub fn Rule::code(self : Rule) -> String {
     WrongOwner => "I018"
     AttemptClosed => "I019"
     PendingAttempt => "I020"
+    LineTooLong => "I021"
     ManualCommit => "R001"
     StaleCommit => "R002"
     DuplicateCommit => "R003"
