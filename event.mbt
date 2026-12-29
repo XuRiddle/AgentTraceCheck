@@ -1,4 +1,13 @@
 ///|
+/// A v1 event with all required fields checked by parse_event.
+pub struct Event {
+  seq : Int32
+  event_id : String
+  epoch : Int32
+  action : Action
+}
+
+///|
 /// Each effect carries its originating task ID and a trace-wide attempt ID.
 pub(all) enum Action {
   TaskStarted(String)

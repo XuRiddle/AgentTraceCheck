@@ -2,6 +2,7 @@
 package "xuriddle/agenttracecheck"
 
 // Values
+pub fn parse_event(StringView, line~ : Int32) -> Result[Event, Diagnostic]
 
 // Errors
 
@@ -17,6 +18,41 @@ pub(all) enum Action {
 pub fn Action::attempt_id(Self) -> String?
 pub fn Action::task_id(Self) -> String?
 pub fn Action::type_name(Self) -> String
+
+pub struct Diagnostic {
+  rule : Rule
+  reason : String
+  at : Location
+  related_line : Int32?
+}
+
+pub struct Event {
+  seq : Int32
+  event_id : String
+  epoch : Int32
+  action : Action
+}
+
+pub struct Location {
+  line : Int32?
+  seq : Int32?
+  event_id : String?
+  event_type : String?
+  epoch : Int32?
+  task_id : String?
+  attempt_id : String?
+}
+
+pub(all) enum Rule {
+  InvalidJson
+  DuplicateKey
+  UnsupportedVersion
+  MissingField
+  InvalidField
+  UnexpectedField
+  UnknownType
+}
+pub fn Rule::code(Self) -> String
 
 // Type aliases
 
