@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTraceCheck v1 event",
+  "description": "Shape of one decoded row. Use the MoonBit checker for wire syntax, ordering, identity, authority and completeness.",
+  "type": "object",
+  "required": ["version", "seq", "event_id", "type", "epoch"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "const": 1 },
+    "seq": { "$ref": "#/$defs/positive" },
+    "event_id": { "$ref": "#/$defs/id" },
+    "type": { "type": "string" },
+    "epoch": { "$ref": "#/$defs/positive" },
+    "task_id": { "$ref": "#/$defs/id" },
+    "attempt_id": { "$ref": "#/$defs/id" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": { "enum": ["human_takeover", "automation_resumed"] },
+        "task_id": false,
+        "attempt_id": false
+      }
+    },
+    {
+      "properties": {
+        "type": { "const": "task_started" },
+        "attempt_id": false
+      },
+      "required": ["task_id"]
+    },
+    {
+      "properties": {
+        "type": { "enum": ["effect_attempted", "effect_denied", "effect_committed"] }
+      },
+      "required": ["task_id", "attempt_id"]
+    }
+  ],
+  "$defs": {
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "not": { "pattern": "[^A-Za-z0-9._:/-]" }
+    }
+  }
+}

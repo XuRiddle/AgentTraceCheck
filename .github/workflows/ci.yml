@@ -36,6 +36,8 @@ jobs:
         run: git diff --exit-code -- '*.mbti'
       - name: Test protocol and engine
         run: moon test
+      - name: Check the exporter schema against fixture rows
+        run: ./scripts/verify-schema.ps1
       - name: Build native CLI
         run: moon build --release
       - name: Verify native CLI on synthetic traces
